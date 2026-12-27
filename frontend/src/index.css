@@ -1,0 +1,369 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* Main light theme */
+  --sc-bg: #f5fbfa;
+  --sc-sidebar: #ffffff;
+  --sc-surface: #ffffff;
+  --sc-surface-soft: #eef8f7;
+  --sc-surface-raised: #e3f3f1;
+  --sc-input: #ffffff;
+
+  --sc-border: #d6e9e6;
+  --sc-border-strong: #b9d9d4;
+
+  --sc-text: #183331;
+  --sc-muted: #607a77;
+  --sc-subtle: #819895;
+
+  /* Workspace accents */
+  --sc-teal: #0f9488;
+  --sc-teal-strong: #08796f;
+  --sc-aqua: #42c8bd;
+
+  /* Authentication page accents */
+  --sc-auth-blue: #2563eb;
+  --sc-auth-blue-strong: #1d4ed8;
+
+  --sc-shadow: 0 12px 32px rgba(24, 83, 77, 0.07);
+
+  color: var(--sc-text);
+  background: var(--sc-bg);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --sc-bg: #171d20;
+  --sc-sidebar: #1d2528;
+  --sc-surface: #222c30;
+  --sc-surface-soft: #27363a;
+  --sc-surface-raised: #304247;
+  --sc-input: #1a2428;
+
+  --sc-border: #35484b;
+  --sc-border-strong: #496568;
+
+  --sc-text: #edf7f5;
+  --sc-muted: #a8bfbb;
+  --sc-subtle: #829b97;
+
+  --sc-teal: #55c9bd;
+  --sc-teal-strong: #73ddd1;
+  --sc-aqua: #8ae4da;
+
+  --sc-auth-blue: #60a5fa;
+  --sc-auth-blue-strong: #93c5fd;
+
+  --sc-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+
+  color: var(--sc-text);
+  background: var(--sc-bg);
+  color-scheme: dark;
+}
+
+/* Global foundation */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  background: var(--sc-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--sc-bg);
+  color: var(--sc-text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(66, 200, 189, 0.32);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sc-aqua);
+  outline-offset: 3px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sc-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-teal);
+}
+
+/* Reusable theme utilities */
+
+@layer utilities {
+  .sc-page {
+    background: var(--sc-bg);
+    color: var(--sc-text);
+  }
+
+  .sc-sidebar {
+    background: var(--sc-sidebar);
+    border-color: var(--sc-border);
+  }
+
+  .sc-surface {
+    background: var(--sc-surface);
+    border-color: var(--sc-border);
+    color: var(--sc-text);
+    box-shadow: var(--sc-shadow);
+  }
+
+  .sc-soft {
+    background: var(--sc-surface-soft);
+    border-color: var(--sc-border);
+    color: var(--sc-text);
+  }
+
+  .sc-raised {
+    background: var(--sc-surface-raised);
+    border-color: var(--sc-border);
+    color: var(--sc-text);
+  }
+
+  .sc-text {
+    color: var(--sc-text);
+  }
+
+  .sc-muted {
+    color: var(--sc-muted);
+  }
+
+  .sc-subtle {
+    color: var(--sc-subtle);
+  }
+
+  .sc-border {
+    border-color: var(--sc-border);
+  }
+
+  .sc-border-strong {
+    border-color: var(--sc-border-strong);
+  }
+
+  .sc-accent {
+    color: var(--sc-teal);
+  }
+
+  .sc-accent-bg {
+    background: color-mix(in srgb, var(--sc-teal) 12%, transparent);
+    color: var(--sc-teal-strong);
+  }
+
+  .sc-accent-border {
+    border-color: color-mix(in srgb, var(--sc-teal) 35%, var(--sc-border));
+  }
+
+  .sc-hover:hover {
+    background: var(--sc-surface-soft);
+  }
+}
+
+/* Workspace banner */
+
+.sc-workspace-banner {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--sc-teal) 13%, var(--sc-surface)),
+    color-mix(in srgb, var(--sc-aqua) 16%, var(--sc-surface))
+  );
+  border: 1px solid var(--sc-border);
+  color: var(--sc-text);
+}
+
+.sc-workspace-banner p {
+  color: var(--sc-muted);
+}
+
+/* Workspace buttons */
+
+.sc-primary-button {
+  background: var(--sc-teal);
+  color: #ffffff;
+  border: 1px solid var(--sc-teal);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.sc-primary-button:hover:not(:disabled) {
+  background: var(--sc-teal-strong);
+  transform: translateY(-1px);
+}
+
+.sc-primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sc-secondary-button {
+  background: var(--sc-surface);
+  color: var(--sc-teal-strong);
+  border: 1px solid var(--sc-border-strong);
+}
+
+.sc-secondary-button:hover {
+  background: var(--sc-surface-soft);
+}
+
+/* Authentication-only blue accents */
+
+.sc-auth-accent {
+  color: var(--sc-auth-blue);
+}
+
+.sc-auth-button {
+  background: var(--sc-auth-blue);
+  color: #ffffff;
+}
+
+.sc-auth-button:hover {
+  background: var(--sc-auth-blue-strong);
+}
+
+/* Logout button */
+
+.sc-logout {
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #b42332;
+}
+
+.sc-logout:hover {
+  background: #ffe4e6;
+}
+
+:root[data-theme="dark"] .sc-logout {
+  border-color: #7f2935;
+  background: rgba(127, 41, 53, 0.24);
+  color: #ffb4bc;
+}
+
+:root[data-theme="dark"] .sc-logout:hover {
+  background: rgba(127, 41, 53, 0.38);
+}
+
+/* Dashboard accent palette */
+
+.sc-tone-teal {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.sc-tone-sky {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.sc-tone-amber {
+  background: #fef3c7;
+  color: #a16207;
+}
+
+.sc-tone-rose {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+:root[data-theme="dark"] .sc-tone-teal {
+  background: rgba(45, 212, 191, 0.12);
+  color: #5eead4;
+}
+
+:root[data-theme="dark"] .sc-tone-sky {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+
+:root[data-theme="dark"] .sc-tone-amber {
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+}
+
+:root[data-theme="dark"] .sc-tone-rose {
+  background: rgba(251, 113, 133, 0.12);
+  color: #fda4af;
+}
+
+/* Dashboard status cards */
+
+.sc-status-teal {
+  border-color: #99f6e4;
+  background: #f0fdfa;
+}
+
+.sc-status-amber {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+:root[data-theme="dark"] .sc-status-teal {
+  border-color: rgba(45, 212, 191, 0.25);
+  background: rgba(45, 212, 191, 0.09);
+}
+
+:root[data-theme="dark"] .sc-status-amber {
+  border-color: rgba(251, 191, 36, 0.25);
+  background: rgba(251, 191, 36, 0.09);
+}
+
+.sc-status-icon {
+  background: white;
+  color: #0f766e;
+}
+
+.sc-status-icon-amber {
+  background: white;
+  color: #a16207;
+}
+
+:root[data-theme="dark"] .sc-status-icon {
+  background: rgba(13, 78, 73, 0.5);
+  color: #99f6e4;
+}
+
+:root[data-theme="dark"] .sc-status-icon-amber {
+  background: rgba(120, 76, 13, 0.3);
+  color: #fde68a;
+}
